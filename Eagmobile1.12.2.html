@@ -135,7 +135,7 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 /* Mobile touch controls overlay (best-effort): joystick, look pad, action buttons, hotbar. */
 (function(){
 "use strict";
-var KEYS={w:["KeyW",87],a:["KeyA",65],s:["KeyS",83],d:["KeyD",68],space:["Space",32],shift:["ShiftLeft",16],e:["KeyE",69],q:["KeyQ",81],t:["KeyT",84],esc:["Escape",27],f5:["F5",116],ctrl:["ControlLeft",17],f:["KeyF",70],slash:["Slash",191]};
+var KEYS={w:["KeyW",87],a:["KeyA",65],s:["KeyS",83],d:["KeyD",68],space:["Space",32],shift:["ShiftLeft",16],e:["KeyE",69],q:["KeyQ",81],t:["KeyT",84],esc:["Escape",27],f5:["F5",116],ctrl:["ControlLeft",17],f:["KeyF",70],slash:["Slash",191],tab:["Tab",9],f1:["F1",112],f3:["F3",114],f11:["F11",122],enter:["Enter",13]};
 for(var i=1;i<=9;i++)KEYS["n"+i]=["Digit"+i,48+i];
 function target(){return document.querySelector("#game_frame canvas")||document.querySelector("canvas")||document.body;}
 function key(name,down){var k=KEYS[name];if(!k)return;var o={key:name==="space"?" ":name.length===1?name:k[0],code:k[0],keyCode:k[1],which:k[1],bubbles:true,cancelable:true};
@@ -173,6 +173,15 @@ tap("CHAT","right:156px;top:20px","t");tap("MENU","right:222px;top:20px","esc");
 hold("RUN","left:24px;bottom:176px","ctrl");
 btn("◀","left:60px;top:20px;width:40px;height:40px",function(){wheel(-100)});
 btn("▶","left:110px;top:20px;width:40px;height:40px",function(){wheel(100)});
+/* v2 extras: tab list, F3 debug, hide HUD, fullscreen, slash command, double-tap-jump to fly, swap hand. */
+tap("TAB","right:354px;top:20px","tab");tap("F3","right:420px;top:20px","f3");tap("HUD","right:486px;top:20px","f1");
+tap("/","left:160px;top:20px;width:40px;height:40px","slash");tap("F","left:210px;top:20px;width:40px;height:40px","f");
+btn("FULL","left:260px;top:20px;width:48px;height:40px",function(){var d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();}catch(e){}});
+btn("FLY","right:24px;bottom:260px;width:48px;height:48px",function(){key("space",true);setTimeout(function(){key("space",false);setTimeout(function(){key("space",true);setTimeout(function(){key("space",false)},40)},60)},40)});
+btn("SPRT","left:24px;bottom:240px;width:48px;height:48px",function(){key("ctrl",true);setTimeout(function(){key("ctrl",false)},4000)});
+document.addEventListener("contextmenu",function(e){e.preventDefault()});
+document.addEventListener("gesturestart",function(e){e.preventDefault()});
+var mv=document.querySelector("meta[name=viewport]");if(!mv){mv=document.createElement("meta");mv.name="viewport";document.head.appendChild(mv);}mv.content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover";
 var bar=root.querySelector("#bar");
 for(var n=1;n<=9;n++)(function(n){var h=document.createElement("div");h.className="h";h.textContent=n;
  h.addEventListener("touchstart",function(e){e.preventDefault();e.stopPropagation();key("n"+n,true);setTimeout(function(){key("n"+n,false)},40);},{passive:false});bar.appendChild(h);})(n);
